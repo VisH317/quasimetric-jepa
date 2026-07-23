@@ -1,0 +1,8 @@
+auxiliary
+**/__pycache__
+trainer/checkpoints
+trainer/datasets/*
+probe_outputs/*
+trainer/__manifest
+.claude
+.venv

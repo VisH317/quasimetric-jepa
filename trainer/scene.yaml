@@ -1,0 +1,26 @@
+# scene.yaml — drop-in data config for the reference Hydra trainer.
+#
+# Place at:  scripts/train/config/data/scene.yaml  in your stable-worldmodel checkout,
+# then run the exact reference training loop on Scene:
+#
+#   python scripts/train/lewm.py data=scene output_model_name=lewm_scene
+#
+# Mirrors config/data/pusht.yaml. `num_steps = num_preds + history_size` (= 1 + 3 = 4);
+# `frameskip: 5` groups 5 env actions per model step, so the action encoder input dim is
+# frameskip * action_dim = 5 * 5 = 25 for Scene (set automatically in lewm.py).
+#
+# `name` must match the dataset you collected with collect_scene.py (or an official OGBench
+# Scene dataset converted into an swm dataset).
+dataset:
+  num_steps: ${eval:'${wm.num_preds} + ${wm.history_size}'}
+  frameskip: 5
+  name: scene_play_train.lance
+  keys_to_load:
+    - pixels
+    - action
+    - proprio
+    - state
+  keys_to_cache:
+    - action
+    - proprio
+    - state
